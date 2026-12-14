@@ -164,8 +164,8 @@ def render_hero_svg(cfg: dict) -> str:
             b64 = base64.b64encode(bg_path.read_bytes()).decode("ascii")
             bg_image_layer = (
                 f'<image href="data:image/jpeg;base64,{b64}" '
-                f'x="320" y="-20" width="560" height="520" '
-                f'preserveAspectRatio="xMidYMin slice" opacity="0.88"/>'
+                f'x="380" y="-75" width="500" height="500" '
+                f'preserveAspectRatio="xMidYMin slice" opacity="1"/>'
             )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-label="{first_name} {last_name} GitHub Profile">
@@ -175,13 +175,14 @@ def render_hero_svg(cfg: dict) -> str:
     </clipPath>
     <linearGradient id="heroScrim" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{p['bg']}" stop-opacity="1"/>
-      <stop offset="48%" stop-color="{p['bg']}" stop-opacity="0.94"/>
-      <stop offset="72%" stop-color="{p['bg']}" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.25"/>
+      <stop offset="44%" stop-color="{p['bg']}" stop-opacity="0.92"/>
+      <stop offset="58%" stop-color="{p['bg']}" stop-opacity="0.18"/>
+      <stop offset="72%" stop-color="{p['bg']}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="70%" stop-color="{p['bg']}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.75"/>
+      <stop offset="82%" stop-color="{p['bg']}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.45"/>
     </linearGradient>
   </defs>
 
