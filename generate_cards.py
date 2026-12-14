@@ -164,8 +164,8 @@ def render_hero_svg(cfg: dict) -> str:
             b64 = base64.b64encode(bg_path.read_bytes()).decode("ascii")
             bg_image_layer = (
                 f'<image href="data:image/jpeg;base64,{b64}" '
-                f'x="490" y="4" width="380" height="292" '
-                f'preserveAspectRatio="xMidYMin meet" opacity="1"/>'
+                f'x="610" y="0" width="270" height="300" '
+                f'preserveAspectRatio="xMaxYMin meet" mask="url(#heroImgMask)"/>'
             )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-label="{first_name} {last_name} GitHub Profile">
@@ -173,16 +173,31 @@ def render_hero_svg(cfg: dict) -> str:
     <clipPath id="heroClip">
       <rect width="880" height="300" rx="12"/>
     </clipPath>
+    <linearGradient id="maskHoriz" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="68%" stop-color="#000000"/>
+      <stop offset="81%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="maskVert" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="78%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="heroImgMask">
+      <rect width="880" height="300" fill="url(#maskHoriz)"/>
+      <rect width="880" height="300" fill="url(#maskVert)" style="mix-blend-mode:multiply"/>
+    </mask>
     <linearGradient id="heroScrim" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{p['bg']}" stop-opacity="1"/>
-      <stop offset="56%" stop-color="{p['bg']}" stop-opacity="0.98"/>
-      <stop offset="68%" stop-color="{p['bg']}" stop-opacity="0.22"/>
-      <stop offset="78%" stop-color="{p['bg']}" stop-opacity="0"/>
+      <stop offset="66%" stop-color="{p['bg']}" stop-opacity="0.95"/>
+      <stop offset="79%" stop-color="{p['bg']}" stop-opacity="0.15"/>
+      <stop offset="88%" stop-color="{p['bg']}" stop-opacity="0"/>
       <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="82%" stop-color="{p['bg']}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.45"/>
+      <stop offset="80%" stop-color="{p['bg']}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.85"/>
     </linearGradient>
   </defs>
 
