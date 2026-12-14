@@ -224,8 +224,8 @@ def render_bio_svg(cfg: dict) -> str:
             b64 = base64.b64encode(bg_path.read_bytes()).decode("ascii")
             bg_image_layer = (
                 f'<image href="data:image/jpeg;base64,{b64}" '
-                f'x="0" y="-40" width="880" height="620" '
-                f'preserveAspectRatio="xMidYMin slice" opacity="0.82"/>'
+                f'x="410" y="16" width="460" height="500" '
+                f'preserveAspectRatio="xMidYMin meet" opacity="1"/>'
             )
 
     about_items = [
@@ -272,14 +272,16 @@ def render_bio_svg(cfg: dict) -> str:
       <rect width="880" height="532" rx="12"/>
     </clipPath>
     <linearGradient id="bioScrim" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{p['bg']}" stop-opacity="0.95"/>
-      <stop offset="55%" stop-color="{p['bg']}" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.58"/>
+      <stop offset="0%" stop-color="{p['bg']}" stop-opacity="1"/>
+      <stop offset="50%" stop-color="{p['bg']}" stop-opacity="0.96"/>
+      <stop offset="65%" stop-color="{p['bg']}" stop-opacity="0.32"/>
+      <stop offset="78%" stop-color="{p['bg']}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="bioVignette" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{p['bg']}" stop-opacity="0.45"/>
-      <stop offset="50%" stop-color="{p['bg']}" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.72"/>
+      <stop offset="0%" stop-color="{p['bg']}" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="{p['bg']}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.35"/>
     </linearGradient>
   </defs>
 
