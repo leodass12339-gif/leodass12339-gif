@@ -214,6 +214,108 @@ def render_hero_svg(cfg: dict) -> str:
 """
 
 
+def render_bio_svg(cfg: dict) -> str:
+    p = cfg["palette"]
+    bg_image_layer = ""
+    bg_rel = cfg.get("background_image")
+    if bg_rel:
+        bg_path = ROOT / bg_rel
+        if bg_path.exists():
+            b64 = base64.b64encode(bg_path.read_bytes()).decode("ascii")
+            bg_image_layer = (
+                f'<image href="data:image/jpeg;base64,{b64}" '
+                f'x="0" y="-40" width="880" height="620" '
+                f'preserveAspectRatio="xMidYMin slice" opacity="0.82"/>'
+            )
+
+    about_items = [
+        "Currently working on developing our own website from scratch.",
+        "Looking to collaborate on exciting web development projects.",
+        "Focused on improving website development and coding skills.",
+        "Learning web development and exploring new technologies.",
+        "Ask us about our website project and web development.",
+        "Fun fact: A team of passionate learners building our own site!",
+    ]
+    edu_items = [
+        ("College:", "Anuvartik Mirji Bhartesh Engineering"),
+        ("Course:", "Computer Science and Engineering (CSE)"),
+        ("Year:", "2nd Year in Engineering"),
+        ("Focus:", "Programming, data structures, and web development."),
+    ]
+
+    about_svg = []
+    for idx, text in enumerate(about_items):
+        y = 132 + idx * 27
+        about_svg.append(
+            f'<circle cx="46" cy="{y - 4}" r="3" fill="{p["accent"]}"/>'
+            f'<text x="60" y="{y}" fill="{p["ink"]}" fill-opacity="0.92" '
+            f'font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" '
+            f'font-size="14">{html.escape(text)}</text>'
+        )
+
+    edu_svg = []
+    for idx, (label, val) in enumerate(edu_items):
+        y = 378 + idx * 27
+        edu_svg.append(
+            f'<circle cx="46" cy="{y - 4}" r="3" fill="{p["accent"]}"/>'
+            f'<text x="60" y="{y}" fill="{p["ink"]}" fill-opacity="0.92" '
+            f'font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" '
+            f'font-size="14"><tspan font-weight="600" fill="{p["ink"]}">{html.escape(label)}</tspan> {html.escape(val)}</text>'
+        )
+
+    link_url = html.escape(cfg["link_url"])
+    link_text = html.escape(cfg["link_text"])
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="532" viewBox="0 0 880 532" role="img" aria-label="About and Education">
+  <defs>
+    <clipPath id="bioClip">
+      <rect width="880" height="532" rx="12"/>
+    </clipPath>
+    <linearGradient id="bioScrim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{p['bg']}" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="{p['bg']}" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="bioVignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{p['bg']}" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="{p['bg']}" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="{p['bg']}" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#bioClip)">
+    <rect width="880" height="532" fill="{p['bg']}"/>
+    {bg_image_layer}
+    <rect width="880" height="532" fill="url(#bioScrim)"/>
+    <rect width="880" height="532" fill="url(#bioVignette)"/>
+  </g>
+  <rect width="880" height="532" rx="12" fill="none" stroke="{p['border']}" stroke-width="1.5"/>
+
+  <circle cx="46" cy="44" r="4.5" fill="{p['accent']}"/>
+  <text x="60" y="48" fill="{p['muted']}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.8">WELCOME TO MY DIGITAL WORLD</text>
+
+  <text x="42" y="92" fill="{p['ink']}" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="400">
+    Code. Create. <tspan fill="{p['accent']}" font-style="italic">Innovate.</tspan>
+  </text>
+
+  {"".join(about_svg)}
+
+  <line x1="42" y1="304" x2="838" y2="304" stroke="{p['border']}" stroke-width="1"/>
+
+  <text x="42" y="344" fill="{p['ink']}" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400">
+    Education <tspan fill="{p['accent']}" font-style="italic">&amp; Focus</tspan>
+  </text>
+
+  {"".join(edu_svg)}
+
+  <circle cx="46" cy="482" r="3" fill="{p['accent']}"/>
+  <a href="{link_url}" target="_blank">
+    <text x="60" y="486" fill="{p['accent']}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Alternate GitHub: {link_text} &#x2197;</text>
+  </a>
+</svg>
+"""
+
+
 def render_heatmap_svg(cfg: dict, days: list[dict]) -> str:
     p = cfg["palette"]
     # Group into weeks of 7 (Sunday..Saturday)
@@ -360,9 +462,10 @@ def main() -> None:
     stats = compute_stats(days)
 
     (CARDS_DIR / "hero.svg").write_text(render_hero_svg(cfg), encoding="utf-8")
+    (CARDS_DIR / "bio.svg").write_text(render_bio_svg(cfg), encoding="utf-8")
     (CARDS_DIR / "heatmap.svg").write_text(render_heatmap_svg(cfg, days), encoding="utf-8")
     (CARDS_DIR / "activity.svg").write_text(render_activity_svg(cfg, stats), encoding="utf-8")
-    print(f"Generated 3 SVG cards in {CARDS_DIR} (total={stats['total']}, active={stats['active_days']})")
+    print(f"Generated 4 SVG cards in {CARDS_DIR} (total={stats['total']}, active={stats['active_days']})")
 
 
 if __name__ == "__main__":
