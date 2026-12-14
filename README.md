@@ -8,4 +8,6 @@
 
 ![Welcome & Education](./cards/bio.svg)
 
+[![Alternate GitHub Account](./cards/alt-link.svg)](https://github.com/Shashankahiremath)
+
 </div>

@@ -318,6 +318,18 @@ def render_bio_svg(cfg: dict) -> str:
 """
 
 
+def render_alt_link_svg(cfg: dict) -> str:
+    p = cfg["palette"]
+    link_text = html.escape(cfg["link_text"])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="58" viewBox="0 0 880 58" role="img" aria-label="Alternate GitHub Account">
+  <rect width="880" height="58" rx="12" fill="{p['bg']}" stroke="{p['border']}" stroke-width="1.5"/>
+  <circle cx="46" cy="29" r="4.5" fill="{p['accent']}"/>
+  <text x="62" y="33" fill="{p['muted']}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.4">ALTERNATE GITHUB ACCOUNT</text>
+  <text x="838" y="34" text-anchor="end" fill="{p['accent']}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">{link_text} &#x2197;</text>
+</svg>
+"""
+
+
 def render_heatmap_svg(cfg: dict, days: list[dict]) -> str:
     p = cfg["palette"]
     # Group into weeks of 7 (Sunday..Saturday)
@@ -465,9 +477,10 @@ def main() -> None:
 
     (CARDS_DIR / "hero.svg").write_text(render_hero_svg(cfg), encoding="utf-8")
     (CARDS_DIR / "bio.svg").write_text(render_bio_svg(cfg), encoding="utf-8")
+    (CARDS_DIR / "alt-link.svg").write_text(render_alt_link_svg(cfg), encoding="utf-8")
     (CARDS_DIR / "heatmap.svg").write_text(render_heatmap_svg(cfg, days), encoding="utf-8")
     (CARDS_DIR / "activity.svg").write_text(render_activity_svg(cfg, stats), encoding="utf-8")
-    print(f"Generated 4 SVG cards in {CARDS_DIR} (total={stats['total']}, active={stats['active_days']})")
+    print(f"Generated 5 SVG cards in {CARDS_DIR} (total={stats['total']}, active={stats['active_days']})")
 
 
 if __name__ == "__main__":
