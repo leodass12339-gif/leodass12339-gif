@@ -1,0 +1,23 @@
+{
+  "username": "leodass12339-gif",
+  "tagline": "2ND-YEAR CSE STUDENT · CODE. CREATE. INNOVATE.",
+  "first_name": "LEO",
+  "last_name": "DAS",
+  "bio_line_1": "Working on developing our own website from scratch.",
+  "bio_line_2": "Learning programming, DSA, and web development.",
+  "link_text": "github.com/Shashankahiremath",
+  "link_url": "https://github.com/Shashankahiremath",
+  "background_image": "assets/leo-bg.jpg",
+  "palette": {
+    "name": "Leo Amber & Ember",
+    "phrase": "in amber",
+    "bg": "#0B0807",
+    "ink": "#F5EFE6",
+    "muted": "#A89F91",
+    "border": "#2D1E16",
+    "cell_empty": "#1A1310",
+    "accent": "#F59E0B",
+    "shades": ["#451A03", "#92400E", "#D97706", "#F59E0B"],
+    "bar_inactive": "#78350F"
+  }
+}
