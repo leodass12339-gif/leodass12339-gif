@@ -39,19 +39,15 @@
   </g>
   <rect width="880" height="300" rx="12" fill="none" stroke="#2D1E16" stroke-width="1.5"/>
 
-  <!-- Tagline -->
   <circle cx="44" cy="48" r="4.5" fill="#F59E0B"/>
   <text x="58" y="52" fill="#A89F91" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.8">2ND-YEAR CSE STUDENT · CODE. CREATE. INNOVATE.</text>
 
-  <!-- Display Name -->
   <text x="40" y="122" fill="#F5EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="400" letter-spacing="-0.5">LEO</text>
   <text x="40" y="180" fill="#F5EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-style="italic" font-weight="400" letter-spacing="-0.5">DAS</text>
 
-  <!-- Bio -->
   <text x="42" y="218" fill="#F5EFE6" fill-opacity="0.88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">Working on developing our own website from scratch.</text>
   <text x="42" y="238" fill="#F5EFE6" fill-opacity="0.88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">Learning programming, DSA, and web development.</text>
 
-  <!-- Link -->
   <a href="https://github.com/Shashankahiremath" target="_blank">
     <text x="42" y="270" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">github.com/Shashankahiremath &#x2197;</text>
   </a>
